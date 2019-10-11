@@ -13,3 +13,16 @@ user.password = 'secret_pass'
 user.password_confirmation = 'secret_pass'
 user.save!
 ```
+
+#### database migration failed during update 12.2.5 to 12.3.3
+```
+Log Entry: Multiple indexes found on releases columns [:project_id]. Specify an index name from index_releases_on_project_id, releases_project_id_idx
+
+I found a "solution" on gitlab.com:
+https://gitlab.com/gitlab-org/gitlab/issues/33084
+
+Fix
+Looking at db/schema.rb neither of the two (project_id) indexes is needed anymore. Running DROP INDEX index_releases_on_project_id; to drop one of the two (project_id) indexes makes the migration succeed and continue (successfully) with all remaining migrations.
+
+Thanks to: @FoxD7
+```
