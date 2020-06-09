@@ -26,3 +26,15 @@ Looking at db/schema.rb neither of the two (project_id) indexes is needed anymor
 
 Thanks to: @FoxD7
 ```
+
+#### start dbconsole
+```
+sudo docker exec -it synology_gitlab bash -c "sudo /home/git/gitlab/bin/rails dbconsole -e production"
+```
+password is in your environment vars (default: gitlab_pass):
+![grafik](https://user-images.githubusercontent.com/1545845/84184746-346f2a80-aa8e-11ea-8304-6e279ca7bbd6.png)
+
+#### start gitlab shell
+```
+sudo docker exec -it synology_gitlab bash -c "sudo -u git -H bundle exec rails console -e production"
+```
