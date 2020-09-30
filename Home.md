@@ -38,3 +38,22 @@ password is in your environment vars (default: gitlab_pass):
 ```
 sudo docker exec -it synology_gitlab bash -c "sudo -u git -H bundle exec rails console -e production"
 ```
+
+#### executing rake
+```
+sudo -u git -H RAILS_ENV=production ./bin/rake gitlab:check
+# or
+sudo -HEu git RAILS_ENV=production bundle exec rake gitlab:check
+```
+
+#### executing sql queries
+```
+#Manual from Synology Docker App:
+#Docker App => Terminal => Create => bash
+sudo -u postgres psql -d gitlab
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ghost BOOLEAN;
+\q
+
+# or
+sudo /usr/local/bin/docker exec --user=postgres -it synology_gitlab_postgresql bash -c "psql -d gitlab -c 'ALTER TABLE users ADD COLUMN IF NOT EXISTS ghost BOOLEAN'"
+```
