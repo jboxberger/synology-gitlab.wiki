@@ -24,7 +24,14 @@ https://gitlab.com/gitlab-org/gitlab/issues/33084
 Fix
 Looking at db/schema.rb neither of the two (project_id) indexes is needed anymore. Running DROP INDEX index_releases_on_project_id; to drop one of the two (project_id) indexes makes the migration succeed and continue (successfully) with all remaining migrations.
 
-Thanks to: @FoxD7
+Steps:
+1) Open the GitLab console via ssh:
+sudo /usr/local/bin/docker exec --user = postgres -it synology_gitlab_postgresql bash -c "psql -d gitlab"
+2) Remove index:
+\d snippets
+DROP INDEX index_snippets_on_project_id;
+
+Thanks to: @FoxD7 and @Michael Tosch
 ```
 
 #### start dbconsole
