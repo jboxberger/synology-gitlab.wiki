@@ -64,3 +64,20 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS ghost BOOLEAN;
 # or
 sudo /usr/local/bin/docker exec --user=postgres -it synology_gitlab_postgresql bash -c "psql -d gitlab -c 'ALTER TABLE users ADD COLUMN IF NOT EXISTS ghost BOOLEAN'"
 ```
+
+
+#### Upgrade Issue from 12.0.3 to > 12.7
+```
+# 1. Connect to Synology via SSH (putty)
+# 2. Get administrator rights:
+sudo -i
+# 3. Establish access to the Postgres database:
+sudo /usr/local/bin/docker exec --user=postgres -it synology_gitlab_postgresql bash -c "psql -d gitlab"
+# 4. Fix for update to 12.3 or higher (see https://gitlab.com/gitlab-org/gitlab/-/issues/33084):
+\d snippets
+DROP INDEX index_snippets_on_project_id;
+# 5. Fix for update to 12.7 or higher (see https://gitlab.com/gitlab-org/gitlab/-/merge_requests/31043):
+\d ci_pipelines
+DROP INDEX index_ci_pipelines_on_project_id;
+DROP INDEX ci_pipelines_project_id_idx;
+```
